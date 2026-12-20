@@ -47,9 +47,19 @@ Run this quick install script to automatically download and install `fukushu` gl
 curl -sSL https://raw.githubusercontent.com/HITMAN949/fukushu-cli/main/install.sh | sudo bash
 ```
 
-### Windows & Manual Downloads
+### Windows (PowerShell)
 
-Head over to the [Releases page](https://github.com/HITMAN949/fukushu-cli/releases) and download the `.zip` for Windows, or the `.tar.gz` for Linux/macOS.
+Run this in PowerShell (no admin needed). It installs `fukushu.exe` plus Gitleaks, OSV-Scanner, Trivy and golangci-lint into `%LOCALAPPDATA%\Programs\fukushu\bin`, adds it to your PATH, and installs Semgrep and Ruff (if Python is present), ESLint (if npm is present) and Ollama (via winget).
+
+```powershell
+irm https://raw.githubusercontent.com/HITMAN949/fukushu-cli/main/install.ps1 | iex
+```
+
+Set `$env:FUKUSHU_NO_SCANNERS = "1"` first to install only fukushu itself. Both x64 and ARM64 are supported.
+
+### Manual Downloads
+
+Head over to the [Releases page](https://github.com/HITMAN949/fukushu-cli/releases) and download the `.zip` for Windows (x64 or ARM64), the `.tar.gz` for Linux/macOS, or the `.deb`/`.rpm` packages.
 
 ## Quick Start
 
